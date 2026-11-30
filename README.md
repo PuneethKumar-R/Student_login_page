@@ -1,63 +1,25 @@
 # Student Login Page
 
-A single-file HTML demo of a student portal login page.
-
-## What's included
-
-- `student-login.html` — the entire page (HTML, CSS, and JavaScript in one file)
-
-## Features
-
-- Student ID / email field and password field
-- Show / Hide password toggle
-- "Keep me logged in" checkbox
-- "Forgot password?" link (shows a placeholder message — not connected to anything)
-- Basic validation: empty ID, password under 6 characters
-- Light and dark mode support (follows your system/browser setting)
-- Responsive layout for mobile screens
+A single-file HTML demo of a student portal login form. The form checks your input in the browser and displays a simulated login result. Use sample credentials to try it.
 
 ## How to run it
 
-1. Save `student-login.html` anywhere on your computer.
-2. Double-click the file. It opens in your default browser.
-   - If it opens in a text editor instead, right-click the file and choose **Open with → Chrome / Edge / Firefox**.
+Open [login.html](login.html) from your downloaded copy of the project. To serve the page locally instead, run this command from the folder containing the file:
 
-Alternative: run a local server from the folder containing the file —
-```
+```sh
 python -m http.server 8000
 ```
-then open `http://localhost:8000/student-login.html` in your browser.
+
+Then open [the login page](http://localhost:8000/login.html) in your browser.
 
 ## Try it
 
-Type any student ID and a password of 6+ characters, then click **Log in**. You'll see a demo success message after about a second.
+1. Click **Log in** with an empty form. The page asks for a student ID or email and moves focus to that field.
+2. Enter `student-demo` as the ID. Try a password shorter than six characters to see the password validation message.
+3. Enter `demo123` and use **Show** and **Hide** to toggle password visibility. Click **Log in**. After a short delay, the form displays a demo success message with your ID.
 
-Leave a field empty, or enter a short password, to see the error messages.
-
-## This is a demo, not a real login system
-
-The login button does not check your details against any real account — it only simulates a delay and shows a message. To make it functional, open the `<script>` section near the bottom of the file and replace this part:
-
-```js
-// Demo only: replace this timeout with a call to your login API.
-setTimeout(function(){
-  ...
-}, 900);
-```
-
-with a real request to your backend, for example:
-
-```js
-fetch('/api/login', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ id: sid.value, password: pw.value })
-})
-  .then(res => res.json())
-  .then(data => { /* handle success or failure */ });
-```
+**Forgot password?** displays a message directing you to the department office. **Keep me logged in** is a visual placeholder. The demo has no account backend or persistent login session.
 
 ## Customizing
 
-- Colors and fonts are defined as CSS variables near the top of the `<style>` section (`--bg`, `--brand`, `--side`, etc.) — change these to match your college's branding.
-- The left-hand panel text and bullet list can be edited directly in the HTML to describe your own portal's features.
+The HTML, CSS, and JavaScript are all in `login.html`. Edit the portal description and bullet list in the side panel, or adjust the CSS variables in the style section to change the colors. The page follows the system light or dark preference and switches to a single-column layout on smaller screens.
