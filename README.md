@@ -4,13 +4,13 @@ A single-file HTML demo of a student portal login form. The form checks your inp
 
 ## How to run it
 
-Open [login.html](login.html) from your downloaded copy of the project. To serve the page locally instead, run this command from the folder containing the file:
+Open the [live student login page](https://puneethkumar-r.github.io/Student_login_page/) or open `index.html` from your downloaded copy of the project. To serve the page locally instead, run this command from the folder containing the file:
 
 ```sh
 python -m http.server 8000
 ```
 
-Then open [the login page](http://localhost:8000/login.html) in your browser.
+Then open [the login page](http://localhost:8000/) in your browser.
 
 ## Try it
 
@@ -22,4 +22,4 @@ Then open [the login page](http://localhost:8000/login.html) in your browser.
 
 ## Customizing
 
-The HTML, CSS, and JavaScript are all in `login.html`. Edit the portal description and bullet list in the side panel, or adjust the CSS variables in the style section to change the colors. The page follows the system light or dark preference and switches to a single-column layout on smaller screens.
+The HTML, CSS, and JavaScript are all in `index.html`. Edit the portal description and bullet list in the side panel, or adjust the CSS variables in the style section to change the colors. The page follows the system light or dark preference and switches to a single-column layout on smaller screens.
