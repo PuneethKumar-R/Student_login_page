@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student login</title>
+<style>
+:root{
+  --bg:#eef2f7; --panel:#ffffff; --ink:#14233a; --muted:#5b6b82; --line:#cfd8e3;
+  --brand:#1f4e8c; --brand-ink:#ffffff; --side:#14335c; --side-ink:#e8eef7; --err:#b3261e; --ok:#1d6b3a;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e141d; --panel:#161f2b; --ink:#e8eef7; --muted:#9aabc2; --line:#2c3a4d;
+    --brand:#6aa3ee; --brand-ink:#0b1626; --side:#0a2342; --side-ink:#e8eef7; --err:#ff8a80; --ok:#7fd69a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e141d; --panel:#161f2b; --ink:#e8eef7; --muted:#9aabc2; --line:#2c3a4d;
+  --brand:#6aa3ee; --brand-ink:#0b1626; --side:#0a2342; --side-ink:#e8eef7; --err:#ff8a80; --ok:#7fd69a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.5;
+  display:grid;place-items:center;padding:20px}
+.shell{display:grid;grid-template-columns:1fr 1.05fr;width:100%;max-width:880px;background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.side{background:var(--side);color:var(--side-ink);padding:40px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.side h1{font-family:Georgia,"Times New Roman",serif;font-size:2rem;line-height:1.15;margin:0 0 12px;font-weight:700}
+.side p{margin:0;color:var(--side-ink);opacity:.85;max-width:32ch}
+.side ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.95rem}
+.side li{padding-left:18px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:2px;background:var(--side-ink);opacity:.7}
+.form{padding:40px 34px}
+.form h2{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;margin:0 0 4px}
+.sub{margin:0 0 22px;color:var(--muted);font-size:.95rem}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
+.field{margin-bottom:16px}
+input[type=text],input[type=password]{width:100%;font:inherit;color:var(--ink);background:transparent;
+  border:1.5px solid var(--line);border-radius:8px;padding:11px 12px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.pw{position:relative}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--brand);
+  font:inherit;font-size:.88rem;font-weight:600;padding:6px 8px;cursor:pointer;border-radius:6px}
+.pw input{padding-right:64px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 20px;font-size:.92rem}
+.row label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400}
+a{color:var(--brand)}
+.submit{width:100%;font:inherit;font-weight:700;background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;
+  padding:12px;cursor:pointer}
+.submit:disabled{opacity:.6;cursor:wait}
+.msg{min-height:1.4em;margin:0 0 12px;font-size:.92rem}
+.msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
+.help{margin:20px 0 0;font-size:.9rem;color:var(--muted)}
+input[aria-invalid="true"]{border-color:var(--err)}
+@media (max-width:720px){
+  .shell{grid-template-columns:1fr}
+  .side{padding:26px 24px}.side ul{display:none}
+  .form{padding:28px 24px}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <section class="side" aria-label="About this portal">
+    <div>
+      <h1>Student portal</h1>
+      <p>Check your timetable, marks and notices in one place.</p>
+    </div>
+    <ul>
+      <li>View attendance and internal marks</li>
+      <li>Download study material</li>
+      <li>Read college notices</li>
+    </ul>
+  </section>
+
+  <section class="form">
+    <h2>Log in to your account</h2>
+    <p class="sub">Use your student ID and password.</p>
+    <form id="f" novalidate>
+      <div class="field">
+        <label for="sid">Student ID or email</label>
+        <input id="sid" type="text" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="pw">Password</label>
+        <div class="pw">
+          <input id="pw" type="password" autocomplete="current-password" required>
+          <button type="button" id="tog" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="rem"> Keep me logged in</label>
+        <a href="#forgot" id="forgot">Forgot password?</a>
+      </div>
+      <p id="msg" class="msg" role="alert" aria-live="polite"></p>
+      <button class="submit" id="go" type="submit">Log in</button>
+    </form>
+    <p class="help">Can’t log in? Contact your department office.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var f=document.getElementById('f'), sid=document.getElementById('sid'), pw=document.getElementById('pw'),
+      msg=document.getElementById('msg'), go=document.getElementById('go'), tog=document.getElementById('tog');
+  function say(t,c){msg.textContent=t;msg.className='msg '+(c||'')}
+  tog.addEventListener('click',function(){
+    var show=pw.type==='password';
+    pw.type=show?'text':'password';
+    tog.textContent=show?'Hide':'Show';
+    tog.setAttribute('aria-pressed',show);
+  });
+  document.getElementById('forgot').addEventListener('click',function(e){
+    e.preventDefault();
+    say('Password reset isn’t connected yet. Contact your department office.','err');
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    sid.removeAttribute('aria-invalid'); pw.removeAttribute('aria-invalid');
+    if(!sid.value.trim()){sid.setAttribute('aria-invalid','true');say('Enter your student ID or email.','err');sid.focus();return}
+    if(pw.value.length<6){pw.setAttribute('aria-invalid','true');say('Password must be at least 6 characters.','err');pw.focus();return}
+    go.disabled=true; go.textContent='Logging in…'; say('');
+    // Demo only: replace this timeout with a call to your login API.
+    setTimeout(function(){
+      go.disabled=false; go.textContent='Log in';
+      say('Logged in as '+sid.value.trim()+'. (Demo: connect a backend to make this real.)','ok');
+    },900);
+  });
+})();
+</script>
+</body>
+</html>
